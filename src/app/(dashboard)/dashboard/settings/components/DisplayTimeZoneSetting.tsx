@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 
 import Button from "@/shared/components/Button";
@@ -9,13 +9,11 @@ import {
   setDisplayTimeZone,
   useDisplayTimeZonePreference,
 } from "@/shared/hooks/useDisplayTimeZone";
-
-const TIME_ZONES = ["UTC", ...(Intl.supportedValuesOf?.("timeZone") ?? [])];
+import { TIME_ZONE_CHOICES } from "@/shared/utils/inputChoices";
 
 function TimeZoneForm({ preference }: { preference: string }) {
   const t = useTranslations("settings");
   const tc = useTranslations("common");
-  const listId = useId();
   const [draft, setDraft] = useState(preference);
   const [invalid, setInvalid] = useState(false);
 
@@ -42,16 +40,10 @@ function TimeZoneForm({ preference }: { preference: string }) {
           setDraft(event.target.value);
           setInvalid(false);
         }}
-        list={listId}
+        choices={TIME_ZONE_CHOICES}
         maxLength={80}
-        autoComplete="off"
         className="min-w-48 flex-1"
       />
-      <datalist id={listId}>
-        {TIME_ZONES.map((zone) => (
-          <option key={zone} value={zone} />
-        ))}
-      </datalist>
       <Button type="submit" className="mt-6" disabled={draft === preference}>
         {tc("save")}
       </Button>

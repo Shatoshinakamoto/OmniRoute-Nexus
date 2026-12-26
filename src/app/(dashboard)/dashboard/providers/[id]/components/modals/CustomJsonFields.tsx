@@ -12,6 +12,7 @@ import {
   type CustomJsonFormState,
   type CustomJsonTemplateMode,
 } from "./customJsonForm";
+import { AUTH_HEADER_CHOICES, RESPONSE_PATH_CHOICES } from "@/shared/utils/inputChoices";
 
 // Shown literally (never interpolated by the template engine on the client).
 const PLACEHOLDERS = "{{prompt}}, {{messages}}, {{model}}, {{stream}}, {{request.field}}";
@@ -155,6 +156,7 @@ export default function CustomJsonFields({ value, onChange, t }: CustomJsonField
           value={value.authHeader}
           onChange={(e) => patch({ authHeader: e.target.value })}
           placeholder="X-API-Key"
+          choices={AUTH_HEADER_CHOICES}
         />
       )}
       <Select
@@ -186,6 +188,7 @@ export default function CustomJsonFields({ value, onChange, t }: CustomJsonField
         value={value.responsePath}
         onChange={(e) => patch({ responsePath: e.target.value })}
         placeholder="choices[0].message.content"
+        choices={RESPONSE_PATH_CHOICES}
         hint={t("customJsonResponsePathHint")}
       />
     </div>

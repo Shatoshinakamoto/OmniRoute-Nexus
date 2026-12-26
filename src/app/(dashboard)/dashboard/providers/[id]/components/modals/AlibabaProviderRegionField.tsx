@@ -15,6 +15,7 @@ import {
   type XiaomiTokenPlanRegion,
 } from "@/shared/constants/xiaomiTokenPlanRegions";
 import { providerText } from "../../providerPageHelpers";
+import { regionChoices } from "@/shared/utils/inputChoices";
 
 /** Return the region-field defaults and visibility rules for regional providers. */
 export function getProviderRegionConfig(provider?: string) {
@@ -314,6 +315,7 @@ export function ProviderRegionField({
       value={value}
       onChange={(event) => onChange(event.target.value)}
       placeholder={defaultRegion}
+      choices={regionChoices(provider)}
       hint={t("regionHint")}
     />
   );

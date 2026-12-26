@@ -12,6 +12,7 @@ import Button from "@/shared/components/Button";
 import Checkbox from "@/shared/components/Checkbox";
 import Icon from "@/shared/components/Icon";
 import Input from "@/shared/components/Input";
+import { TIME_ZONE_CHOICES } from "@/shared/utils/inputChoices";
 
 type Translate = (key: string, fallback: string) => string;
 type ScheduleWindow = ComboTargetSchedule["windows"][number];
@@ -87,6 +88,7 @@ function ScheduleForm({ schedule, onChange, translate: t }: EditorProps) {
       <Input
         size="sm"
         label={t("targetScheduleTimezone", "Time zone")}
+        choices={TIME_ZONE_CHOICES}
         hint={t(
           "targetScheduleTimezoneHint",
           "Use UTC or an IANA time zone such as America/New_York."

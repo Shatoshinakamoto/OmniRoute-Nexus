@@ -11,6 +11,7 @@ import { UsageLimitSettings } from "@/app/(dashboard)/dashboard/api-manager/comp
 import type { ApiKeyAccessFormState } from "../useApiKeyAccessForm";
 import TabErrorList from "./TabErrorList";
 import EffectiveBudgetCard from "../../../../costs/budget-rules/EffectiveBudgetCard";
+import { TIME_ZONE_CHOICES } from "@/shared/utils/inputChoices";
 
 interface LimitsTabProps {
   formState: ApiKeyAccessFormState;
@@ -247,6 +248,7 @@ function ScheduleDetails({
         value={formState.scheduleTz}
         onChange={(e) => setScheduleTz(e.target.value)}
         placeholder={t("apiManagerTimezonePlaceholder")}
+        choices={TIME_ZONE_CHOICES}
         hint={t("scheduleTimezoneHint")}
         className="max-w-sm"
         mono

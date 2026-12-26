@@ -20,6 +20,11 @@ import {
   parseCustomJsonForm,
 } from "../[id]/components/modals/customJsonForm";
 import { providerText } from "../[id]/providerPageHelpers";
+import {
+  CHAT_PATH_CHOICES,
+  LOCAL_SERVER_CHOICES,
+  MODELS_PATH_CHOICES,
+} from "@/shared/utils/inputChoices";
 
 type CompatibleMode = "openai" | "anthropic" | "cc";
 type CompatibleProviderNode = { id: string } & Record<string, unknown>;
@@ -405,6 +410,7 @@ export default function AddCompatibleProviderModal({
           label={t("baseUrlLabel")}
           value={formData.baseUrl}
           onChange={(e) => setFormData({ ...formData, baseUrl: e.target.value })}
+          choices={mode !== "openai" || isCustomJson ? undefined : LOCAL_SERVER_CHOICES}
           placeholder={isCustomJson ? "https://api.example.com/v1/answer" : baseUrlPlaceholder}
           hint={isCustomJson ? t("customJsonEndpointHint") : baseUrlHint}
         />
@@ -460,6 +466,7 @@ export default function AddCompatibleProviderModal({
                 value={formData.chatPath}
                 onChange={(e) => setFormData({ ...formData, chatPath: e.target.value })}
                 placeholder={chatPathPlaceholder}
+                choices={CHAT_PATH_CHOICES[mode === "openai" ? "openai" : "anthropic"]}
                 hint={chatPathHint}
               />
             )}
@@ -469,6 +476,7 @@ export default function AddCompatibleProviderModal({
                 value={formData.modelsPath}
                 onChange={(e) => setFormData({ ...formData, modelsPath: e.target.value })}
                 placeholder={t("modelsPathPlaceholder")}
+                choices={MODELS_PATH_CHOICES}
                 hint={t("modelsPathHint")}
               />
             )}

@@ -1,0 +1,1 @@
+- **feat(dashboard):** Text fields with well-known answers now offer them while you type: time zones, AWS, Azure and Google regions, addresses of local model servers, request paths, HTTP statuses, provider ids, countries and languages. Any other value can still be typed.

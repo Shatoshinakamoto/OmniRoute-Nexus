@@ -18,6 +18,7 @@ import {
 import type { PolicyEditorFormState } from "../keyTemplatePolicyUtils";
 import { useKeyPolicyEditor } from "./KeyPolicyEditorContext";
 import EffectiveBudgetCard from "../../costs/budget-rules/EffectiveBudgetCard";
+import { TIME_ZONE_CHOICES } from "@/shared/utils/inputChoices";
 
 export default function KeyPolicyLimitsTab() {
   const { formState, keyId } = useKeyPolicyEditor();
@@ -247,6 +248,7 @@ function AccessSchedule() {
           />
           <Input
             label={t("scheduleTimezone")}
+            choices={TIME_ZONE_CHOICES}
             type="text"
             value={formState.scheduleTz}
             onChange={(e) => updateState((p) => ({ ...p, scheduleTz: e.target.value }))}

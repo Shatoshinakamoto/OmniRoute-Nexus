@@ -190,6 +190,13 @@ lastUpdated: 2026-11-03
     (`tests/unit/hand-positioned-overlays.test.ts`).
 11. On the `Input` adapter `className` styles the field wrapper; a class meant for the control goes in
     `inputClassName` (`tests/unit/input-adapter-classname-destination.test.ts`).
+12. A text field whose usual answers are known offers them: pass `choices` to the `Input` adapter, from
+    `src/shared/utils/inputChoices.ts` (time zones, regions, local servers, paths, HTTP statuses,
+    countries, languages), `src/shared/utils/providerChoices.ts` (provider ids) or the page's own data.
+    They are suggestions in a native `<datalist>`: any other text can still be typed and is validated
+    as before. For a field that holds a list, also pass `separator`. Use `Select` when nothing else is
+    allowed. A `password` field ignores `choices` (`tests/unit/input-choices.test.ts`,
+    `tests/unit/ui/InputChoices.test.tsx`).
 
 ## 3. Adding a screen
 

@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { Button, Input, Modal, Notice } from "@/shared/components";
 import { SYSTEM_ONE_NODE_TYPE } from "@/shared/constants/systemOneProvider";
 import { readFetchErrorMessage } from "@/shared/utils/fetchError";
+import { LOCAL_SERVER_CHOICES } from "@/shared/utils/inputChoices";
 
 interface SystemOneNode {
   id: string;
@@ -90,6 +91,7 @@ export default function SystemOneNodeModal({
           type="url"
           required
           placeholder="http://localhost:8000/v1"
+          choices={LOCAL_SERVER_CHOICES}
           value={baseUrl}
           onChange={(event) => setBaseUrl(event.target.value)}
         />

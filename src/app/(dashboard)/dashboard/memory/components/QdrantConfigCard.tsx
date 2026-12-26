@@ -392,6 +392,7 @@ export default function QdrantConfigCard() {
             value={qdrant.host}
             onChange={(e) => setQdrant((s) => ({ ...s, host: e.target.value }))}
             placeholder="http://127.0.0.1"
+            choices={["http://127.0.0.1"]}
             mono
           />
         </Card.Section>

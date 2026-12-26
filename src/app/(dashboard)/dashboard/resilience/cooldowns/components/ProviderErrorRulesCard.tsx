@@ -25,6 +25,8 @@ import {
   type ErrorRulesIssue,
   type ErrorRulesPayload,
 } from "./providerErrorRulesModel";
+import { HTTP_STATUS_CHOICES } from "@/shared/utils/inputChoices";
+import { providerChoices } from "@/shared/utils/providerChoices";
 
 type Translate = ReturnType<typeof useTranslations>;
 
@@ -145,6 +147,7 @@ function RuleRow({
       <Input
         label={t("errorRules.provider")}
         placeholder={t("errorRules.providerPlaceholder")}
+        choices={providerChoices()}
         value={rule.provider}
         onChange={(event) => onChange({ ...rule, provider: event.target.value })}
       />
@@ -154,6 +157,7 @@ function RuleRow({
         max={599}
         label={t("errorRules.status")}
         placeholder={t("errorRules.statusPlaceholder")}
+        choices={HTTP_STATUS_CHOICES}
         value={rule.status}
         onChange={(event) => onChange({ ...rule, status: event.target.value })}
       />
@@ -205,6 +209,7 @@ function DefaultRow({
       <Input
         label={t("errorRules.provider")}
         placeholder={t("errorRules.providerPlaceholder")}
+        choices={providerChoices()}
         value={entry.provider}
         onChange={(event) => onChange({ ...entry, provider: event.target.value })}
       />

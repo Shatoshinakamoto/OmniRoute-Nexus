@@ -43,6 +43,12 @@ import {
   type OnboardingConnection,
   type OnboardingTestResult,
 } from "./providerOnboardingApi";
+import {
+  CHAT_PATH_CHOICES,
+  LOCAL_SERVER_CHOICES,
+  MODELS_PATH_CHOICES,
+  regionChoices,
+} from "@/shared/utils/inputChoices";
 
 type WizardKind = "apikey" | "custom" | "oauth";
 type WizardStep = "type" | "provider" | "credentials" | "oauth" | "result";
@@ -715,6 +721,7 @@ export default function ProviderOnboardingWizard() {
                 value={apiKeyForm.region}
                 onChange={(event) => setApiKeyForm({ ...apiKeyForm, region: event.target.value })}
                 placeholder="us-east-1"
+                choices={regionChoices(selectedProvider.id)}
               />
               <Input
                 label={text("onboardingSearchCx", "Search CX / Engine id")}
@@ -821,6 +828,7 @@ export default function ProviderOnboardingWizard() {
                 value={customForm.baseUrl}
                 onChange={(event) => setCustomForm({ ...customForm, baseUrl: event.target.value })}
                 placeholder="https://api.example.com/v1"
+                choices={customForm.mode === "openai" ? LOCAL_SERVER_CHOICES : undefined}
               />
               <Input
                 label={text("apiKeyLabel", "API key")}
@@ -833,6 +841,7 @@ export default function ProviderOnboardingWizard() {
                 label={text("onboardingChatPath", "Chat path")}
                 value={customForm.chatPath}
                 onChange={(event) => setCustomForm({ ...customForm, chatPath: event.target.value })}
+                choices={CHAT_PATH_CHOICES[customForm.mode === "openai" ? "openai" : "anthropic"]}
                 placeholder={
                   customForm.mode === "cc" ? "/v1/messages?beta=true" : text("optional", "Optional")
                 }
@@ -844,6 +853,7 @@ export default function ProviderOnboardingWizard() {
                   onChange={(event) =>
                     setCustomForm({ ...customForm, modelsPath: event.target.value })
                   }
+                  choices={MODELS_PATH_CHOICES}
                   placeholder={text("optional", "Optional")}
                 />
               )}
