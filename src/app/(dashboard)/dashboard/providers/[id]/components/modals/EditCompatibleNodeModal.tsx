@@ -11,6 +11,12 @@ import NewApiAggregatorFields from "./NewApiAggregatorFields";
 import CustomJsonFields from "./CustomJsonFields";
 import { CUSTOM_JSON_API_TYPE, createCustomJsonForm, parseCustomJsonForm } from "./customJsonForm";
 import { providerText } from "../../providerPageHelpers";
+import {
+  CHAT_PATH_CHOICES,
+  LOCAL_SERVER_CHOICES,
+  MODELS_PATH_CHOICES,
+  TIME_ZONE_CHOICES,
+} from "@/shared/utils/inputChoices";
 interface EditCompatibleNodeModalNode {
   id?: string;
   name?: string;
@@ -310,6 +316,7 @@ export default function EditCompatibleNodeModal({
           label={t("baseUrlLabel")}
           value={formData.baseUrl}
           onChange={(e) => setFormData({ ...formData, baseUrl: e.target.value })}
+          choices={isAnthropic || isCustomJson ? undefined : LOCAL_SERVER_CHOICES}
           placeholder={
             isCcCompatible
               ? t("ccCompatibleBaseUrlPlaceholder")
@@ -390,6 +397,7 @@ export default function EditCompatibleNodeModal({
                 label={t("chatPathLabel")}
                 value={formData.chatPath}
                 onChange={(e) => setFormData({ ...formData, chatPath: e.target.value })}
+                choices={CHAT_PATH_CHOICES[isAnthropic || isCcCompatible ? "anthropic" : "openai"]}
                 placeholder={
                   isCcCompatible
                     ? CC_COMPATIBLE_DEFAULT_CHAT_PATH
@@ -406,6 +414,7 @@ export default function EditCompatibleNodeModal({
                 value={formData.modelsPath}
                 onChange={(e) => setFormData({ ...formData, modelsPath: e.target.value })}
                 placeholder={t("modelsPathPlaceholder")}
+                choices={MODELS_PATH_CHOICES}
                 hint={t("modelsPathHint")}
               />
             )}
@@ -416,6 +425,7 @@ export default function EditCompatibleNodeModal({
                 setFormData({ ...formData, dailyQuotaResetTimezone: e.target.value })
               }
               placeholder="Asia/Shanghai"
+              choices={TIME_ZONE_CHOICES}
               hint={t("dailyQuotaResetTimezoneHint")}
             />
             <Input

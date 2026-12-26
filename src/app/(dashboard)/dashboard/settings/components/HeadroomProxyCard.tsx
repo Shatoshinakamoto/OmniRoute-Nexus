@@ -204,6 +204,7 @@ export default function HeadroomProxyCard() {
           value={url}
           onChange={(e) => setUrl(e.target.value)}
           placeholder="http://localhost:8787"
+          choices={["http://localhost:8787"]}
           className="w-full"
           disabled={busy}
         />

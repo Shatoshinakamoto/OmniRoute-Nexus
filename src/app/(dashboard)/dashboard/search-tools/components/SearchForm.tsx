@@ -1,9 +1,9 @@
 "use client";
 
 import { Disclosure, DisclosureContent, DisclosureTrigger } from "@omniroute/ui-kit/disclosure";
-import { useId, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Field } from "@omniroute/ui-kit/field";
 import { ScopeChip } from "@omniroute/ui-kit/scope-chip";
 // Button/Select stay on the barrel (the search-tab test mocks it); the newly used adapters are
@@ -13,6 +13,7 @@ import Input from "@/shared/components/Input";
 import NumberInput from "@/shared/components/NumberInput";
 import Textarea from "@/shared/components/Textarea";
 import type { SearchProviderCatalogItem } from "@/shared/schemas/searchTools";
+import { countryChoices, languageChoices } from "@/shared/utils/inputChoices";
 
 interface SearchProvider {
   id: string;
@@ -56,6 +57,9 @@ export default function SearchForm({
 }: SearchFormProps) {
   const t = useTranslations("search");
   const tc = useTranslations("common");
+  const locale = useLocale();
+  const countries = useMemo(() => countryChoices(locale), [locale]);
+  const languages = useMemo(() => languageChoices(locale), [locale]);
   const queryId = useId();
   const [query, setQuery] = useState("");
   const [provider, setProvider] = useState("auto");
@@ -232,6 +236,7 @@ export default function SearchForm({
                 label={t("country")}
                 value={country}
                 onChange={(e) => setCountry(e.target.value)}
+                choices={countries}
                 placeholder={t("optionAny")}
               />
               <Input
@@ -239,6 +244,7 @@ export default function SearchForm({
                 label={t("language")}
                 value={language}
                 onChange={(e) => setLanguage(e.target.value)}
+                choices={languages}
                 placeholder={t("optionAny")}
               />
             </div>

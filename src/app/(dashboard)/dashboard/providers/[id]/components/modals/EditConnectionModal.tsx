@@ -118,6 +118,7 @@ import PeakHourProtectionEditor, {
   normalizePeakHourProtectionForSave,
 } from "../PeakHourProtectionEditor";
 import type { PeakHourProtectionConfig } from "@/lib/providers/peakHourProtection";
+import { AWS_REGION_CHOICES } from "@/shared/utils/inputChoices";
 export interface EditConnectionModalConnection {
   id?: string;
   name?: string;
@@ -1371,6 +1372,7 @@ export default function EditConnectionModal({
                   value={formData.region}
                   onChange={(e) => setFormData({ ...formData, region: e.target.value })}
                   placeholder="us-east-1"
+                  choices={AWS_REGION_CHOICES}
                   hint={providerText(
                     t,
                     "awsPollyRegionHint",

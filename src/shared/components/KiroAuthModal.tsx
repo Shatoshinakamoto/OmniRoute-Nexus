@@ -8,6 +8,7 @@ import Modal from "./Modal";
 import Button from "./Button";
 import Input from "./Input";
 import Select from "./Select";
+import { AWS_REGION_CHOICES } from "@/shared/utils/inputChoices";
 
 // Method choice rows: full-width outline buttons carrying an icon, a heading and a description
 // (card radius, not the kit button pill: the rows wrap to 2-3 lines).
@@ -317,6 +318,7 @@ export default function KiroAuthModal({
               value={idcRegion}
               onChange={(e) => setIdcRegion(e.target.value)}
               placeholder={t("regionPlaceholder")}
+              choices={AWS_REGION_CHOICES}
               inputClassName="font-mono text-sm"
               hint={t("idcRegionDescription")}
             />

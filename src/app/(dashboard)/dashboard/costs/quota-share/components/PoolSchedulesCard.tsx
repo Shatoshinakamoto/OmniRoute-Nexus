@@ -10,6 +10,7 @@ import NumberInput from "@/shared/components/NumberInput";
 
 import Select from "@/shared/components/Select";
 import type { QuotaSchedule, ReserveRule } from "@/lib/quota/schedules";
+import { TIME_ZONE_CHOICES } from "@/shared/utils/inputChoices";
 
 export interface PoolSchedulesCardProps {
   poolId: string;
@@ -460,6 +461,7 @@ export default function PoolSchedulesCard({ poolId }: PoolSchedulesCardProps) {
                       aria-label={t("schedulesTimezone")}
                       value={row.timezone ?? ""}
                       placeholder="Europe/Rome"
+                      choices={TIME_ZONE_CHOICES}
                       onChange={(e) => patchRow(index, { timezone: e.target.value.trim() || null })}
                       size="xs"
                       inputClassName="w-40"

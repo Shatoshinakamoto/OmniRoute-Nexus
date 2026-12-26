@@ -14,6 +14,7 @@ import {
   SegmentedControl,
 } from "@/shared/components";
 import { fieldNumber, fieldText } from "./numberFieldText";
+import { LOCAL_SERVER_CHOICES } from "@/shared/utils/inputChoices";
 
 type Message = { type: "success" | "error"; text: string };
 
@@ -678,6 +679,7 @@ export default function CacheSettingsTab() {
                       type="text"
                       label={t("semanticCacheRedisUrl")}
                       placeholder="redis://127.0.0.1:6379"
+                      choices={["redis://127.0.0.1:6379"]}
                       value={semRedisUrl}
                       onChange={(e) => setSemRedisUrl(e.target.value)}
                       disabled={semSaving}
@@ -729,6 +731,7 @@ export default function CacheSettingsTab() {
                       type="text"
                       label={t("semanticCacheBaseUrl")}
                       placeholder="https://custom-embedding.internal/v1"
+                      choices={LOCAL_SERVER_CHOICES}
                       value={semBaseUrl}
                       onChange={(e) => {
                         clearPendingTestResult();

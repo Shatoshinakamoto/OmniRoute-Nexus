@@ -77,6 +77,7 @@ import QuotaScrapingFields from "./QuotaScrapingFields";
 import GlmTeamQuotaFields from "./GlmTeamQuotaFields";
 import { getVertexCredentialCopy } from "./vertexCredentialCopy";
 import * as ProviderRegion from "./AlibabaProviderRegionField";
+import { AWS_REGION_CHOICES } from "@/shared/utils/inputChoices";
 export interface AddApiKeyModalProps {
   isOpen: boolean;
   provider?: string;
@@ -1007,6 +1008,7 @@ export default function AddApiKeyModal({
                   value={formData.region}
                   onChange={(e) => setFormData({ ...formData, region: e.target.value })}
                   placeholder="us-east-1"
+                  choices={AWS_REGION_CHOICES}
                   hint={providerText(
                     t,
                     "awsPollyRegionHint",

@@ -5,6 +5,7 @@ import Icon from "@/shared/components/Icon";
 import { useState, useEffect, useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { Card, Toggle, Input, IconChip } from "@/shared/components";
+import { HTTP_STATUS_CHOICES } from "@/shared/utils/inputChoices";
 
 function isValidUrl(value: string): boolean {
   try {
@@ -122,12 +123,15 @@ export function CliproxyConnectionPanel() {
               value={settings.cliproxyapi_url}
               onChange={(e) => saveSetting("cliproxyapi_url", e.target.value)}
               placeholder="http://127.0.0.1:8317"
+              choices={["http://127.0.0.1:8317"]}
             />
             <Input
               label={t("fallbackCodes")}
               value={settings.cliproxyapi_fallback_codes}
               onChange={(e) => saveSetting("cliproxyapi_fallback_codes", e.target.value)}
               placeholder="502,401,403,429,503"
+              choices={HTTP_STATUS_CHOICES}
+              separator=","
             />
           </>
         )}

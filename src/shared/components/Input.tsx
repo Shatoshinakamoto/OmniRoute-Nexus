@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Field } from "@omniroute/ui-kit/field";
 import { Input as KitInput, type InputSize } from "@omniroute/ui-kit/input";
 import { cn } from "@/shared/utils/cn";
+import { toDatalistOptions, type InputChoice } from "@/shared/utils/inputChoices";
 import Icon from "./Icon";
 
 interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
@@ -36,6 +37,13 @@ interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "
   className?: string;
   /** Classes for the `<input>` itself (`text-xs`, `text-right`, a fixed height…). */
   inputClassName?: string;
+  /**
+   * Values to offer while typing (native `<datalist>`), from `@/shared/utils/inputChoices` or the
+   * page's own data. They are suggestions: any other text stays allowed. Not for `password`.
+   */
+  choices?: readonly InputChoice[];
+  /** The field holds a list, such as "502,429": `choices` then complete the last entry. */
+  separator?: string;
 }
 
 // Kit trailing slot: a decorative suffix wins over a trailing icon name.
@@ -67,6 +75,8 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     onKeyUp: externalOnKeyUp,
     onFocus,
     onBlur,
+    choices,
+    separator,
     ...props
   },
   ref
@@ -106,6 +116,13 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     [detectCapsLock, externalOnKeyUp]
   );
 
+  const listId = `${inputId}-choices`;
+  // SECURITY: a secret never gets suggestions (CWE-200), whatever the caller passes.
+  const options =
+    choices?.length && !isPassword
+      ? toDatalistOptions(choices, String(value ?? ""), separator)
+      : [];
+
   const showCapsLock = isPassword && capsLockOn && inputFocused;
   const describedBy =
     [errorId, showCapsLock ? capsLockId : undefined, hintId].filter(Boolean).join(" ") || undefined;
@@ -139,6 +156,8 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         setCapsLockOn(false);
         onBlur?.(e);
       }}
+      // The browser's own history would mix with the offered values.
+      {...(options.length > 0 ? { list: listId, autoComplete: "off" } : undefined)}
       {...props}
     />
   );
@@ -173,6 +192,14 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       className={cn("gap-1.5", className)}
     >
       {control}
+      {options.length > 0 && (
+        // SECURITY: React writes values and labels as attributes, never as markup (CWE-79).
+        <datalist id={listId}>
+          {options.map((option) => (
+            <option key={option.value} value={option.value} label={option.label} />
+          ))}
+        </datalist>
+      )}
       {showCapsLock && (
         <span id={capsLockId} role="status" className="text-xs text-warning">
           {t("capsLockOn")}

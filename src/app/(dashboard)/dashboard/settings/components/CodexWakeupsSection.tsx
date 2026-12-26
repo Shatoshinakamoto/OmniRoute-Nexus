@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { CheckboxGroup } from "@omniroute/ui-kit/checkbox";
 import { Button, Card, Checkbox, Input, NumberInput, Select, Toggle } from "@/shared/components";
+import { TIME_ZONE_CHOICES } from "@/shared/utils/inputChoices";
 
 type Schedule =
   | { kind: "interval"; minutes: number }
@@ -132,6 +133,7 @@ function DailyFields({
         />
         <Input
           label={t("codexWakeups.timezone")}
+          choices={TIME_ZONE_CHOICES}
           value={value.timezone}
           onChange={(e) => onChange({ ...value, timezone: e.target.value })}
         />

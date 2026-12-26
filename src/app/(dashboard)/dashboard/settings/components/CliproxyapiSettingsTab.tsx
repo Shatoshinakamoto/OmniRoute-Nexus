@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Card, Button, Input, Toggle, Spinner } from "@/shared/components";
 import Icon from "@/shared/components/Icon";
+import { HTTP_STATUS_CHOICES } from "@/shared/utils/inputChoices";
 
 interface Settings {
   cliproxyapi_fallback_enabled?: boolean;
@@ -202,6 +203,7 @@ export default function CliproxyapiSettingsTab() {
                 value={cpaUrl}
                 onChange={(e) => updateSetting("cliproxyapi_url", e.target.value)}
                 placeholder="http://127.0.0.1:8317"
+                choices={["http://127.0.0.1:8317"]}
                 className="w-full"
               />
 
@@ -210,6 +212,8 @@ export default function CliproxyapiSettingsTab() {
                 value={cpaCodes}
                 onChange={(e) => updateSetting("cliproxyapi_fallback_codes", e.target.value)}
                 placeholder="502,401,403,429,503"
+                choices={HTTP_STATUS_CHOICES}
+                separator=","
                 className="w-full"
               />
             </>

@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import Button from "@/shared/components/Button";
 import Input from "@/shared/components/Input";
 import type { MemorySettingsExtended } from "@/shared/schemas/memory";
+import { LOCAL_SERVER_CHOICES } from "@/shared/utils/inputChoices";
 
 type Props = {
   settings: MemorySettingsExtended;
@@ -65,6 +66,7 @@ export default function CustomEmbeddingEndpointFields({ settings, onSave, saving
         value={baseUrl}
         onChange={(event) => setBaseUrl(event.target.value)}
         placeholder="http://localhost:8000/v1"
+        choices={LOCAL_SERVER_CHOICES}
         disabled={saving}
         data-testid="embedding-custom-base-url"
       />

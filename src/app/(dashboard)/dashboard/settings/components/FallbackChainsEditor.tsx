@@ -14,6 +14,7 @@ import { Badge, Card, Button, Input, EmptyState, Skeleton } from "@/shared/compo
 import Icon from "@/shared/components/Icon";
 import { useNotificationStore } from "@/store/notificationStore";
 import { useConfirmDialog } from "@/shared/hooks/useConfirmDialog";
+import { providerChoices } from "@/shared/utils/providerChoices";
 
 // Chain position colours are data series (1st, 2nd, … provider), so each chip is a Badge in a
 // kit chart tone (the series ink on its tint, which keeps the label readable), cycling through
@@ -171,6 +172,8 @@ export default function FallbackChainsEditor() {
               placeholder={t("providersCommaSeparatedPlaceholder")}
               value={newProviders}
               onChange={(e) => setNewProviders(e.target.value)}
+              choices={providerChoices()}
+              separator=","
             />
           </div>
           <Button variant="primary" size="sm" onClick={handleCreate} loading={saving}>

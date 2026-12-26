@@ -8,6 +8,7 @@ import { Button, Card, Input, NumberInput, Toggle, whenNumber } from "@/shared/c
 import Icon from "@/shared/components/Icon";
 import { Spinner } from "@/shared/components/Loading";
 import { useNotificationStore } from "@/store/notificationStore";
+import { HTTP_STATUS_CHOICES } from "@/shared/utils/inputChoices";
 
 type ModelLockoutSettings = {
   enabled: boolean;
@@ -384,6 +385,7 @@ export default function ModelLockoutCard() {
                   }
                 }}
                 placeholder={t("addErrorCode")}
+                choices={HTTP_STATUS_CHOICES}
                 className="w-32"
               />
               <Button
